@@ -37,7 +37,6 @@ class InvoiceItemCollection extends Collection implements GOBLable
      */
     public function replicate(?array $except = null): static
     {
-        // @phpstan-ignore-next-line
         return $this->map(fn ($item) => $item->replicate($except));
     }
 
