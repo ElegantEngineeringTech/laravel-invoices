@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'states' => [
-        'draft' => 'Draft', 'pending' => 'Pending', 'paid' => 'Paid', 'refunded' => 'Refunded',
+        'draft' => 'Draft', 'pending' => 'Pending', 'paid' => 'Paid', 'refunded' => 'Refunded', 'canceled' => 'Canceled', 'partially_paid' => 'Partially paid', 'partially_refunded' => 'Partially refunded', 'accepted' => 'Accepted', 'rejected' => 'Rejected', 'expired' => 'Expired',
     ],
     'types' => [
         'invoice' => 'Invoice', 'quote' => 'Quote', 'credit' => 'Credit note', 'proforma' => 'Pro forma invoice',

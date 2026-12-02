@@ -13,6 +13,12 @@ return [
         'pending' => 'En attente',
         'paid' => 'Payée',
         'refunded' => 'Remboursée',
+        'canceled' => 'Annulée',
+        'partially_paid' => 'Partiellement payée',
+        'partially_refunded' => 'Partiellement remboursée',
+        'accepted' => 'Accepté',
+        'rejected' => 'Refusé',
+        'expired' => 'Expiré',
     ],
 
     'types' => [

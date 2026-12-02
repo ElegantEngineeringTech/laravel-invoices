@@ -545,6 +545,60 @@ class Invoice extends Model implements Attachable, GOBLable
     }
 
     /**
+     * @param  Builder<Invoice>  $query
+     * @return Builder<Invoice>
+     */
+    public function scopeCanceled(Builder $query): Builder
+    {
+        return $query->where('state', InvoiceState::Canceled);
+    }
+
+    /**
+     * @param  Builder<Invoice>  $query
+     * @return Builder<Invoice>
+     */
+    public function scopePartiallyPaid(Builder $query): Builder
+    {
+        return $query->where('state', InvoiceState::PartiallyPaid);
+    }
+
+    /**
+     * @param  Builder<Invoice>  $query
+     * @return Builder<Invoice>
+     */
+    public function scopePartiallyRefunded(Builder $query): Builder
+    {
+        return $query->where('state', InvoiceState::PartiallyRefunded);
+    }
+
+    /**
+     * @param  Builder<Invoice>  $query
+     * @return Builder<Invoice>
+     */
+    public function scopeAccepted(Builder $query): Builder
+    {
+        return $query->where('state', InvoiceState::Accepted);
+    }
+
+    /**
+     * @param  Builder<Invoice>  $query
+     * @return Builder<Invoice>
+     */
+    public function scopeRejected(Builder $query): Builder
+    {
+        return $query->where('state', InvoiceState::Rejected);
+    }
+
+    /**
+     * @param  Builder<Invoice>  $query
+     * @return Builder<Invoice>
+     */
+    public function scopeExpired(Builder $query): Builder
+    {
+        return $query->where('state', InvoiceState::Expired);
+    }
+
+    /**
      * Get the attachable representation of the model.
      */
     public function toMailAttachment(): Attachment

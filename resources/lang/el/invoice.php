@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'states' => ['draft' => 'Πρόχειρο', 'pending' => 'Σε αναμονή', 'paid' => 'Πληρωμένο', 'refunded' => 'Επιστραφέν'],
+    'states' => ['draft' => 'Πρόχειρο', 'pending' => 'Σε αναμονή', 'paid' => 'Πληρωμένο', 'refunded' => 'Επιστραφέν', 'canceled' => 'Ακυρωμένο', 'partially_paid' => 'Μερικώς πληρωμένο', 'partially_refunded' => 'Μερικώς επιστραφέν', 'accepted' => 'Αποδεκτή', 'rejected' => 'Απορρίφθηκε', 'expired' => 'Έληξε'],
     'types' => ['invoice' => 'Τιμολόγιο', 'quote' => 'Προσφορά', 'credit' => 'Πιστωτικό τιμολόγιο', 'proforma' => 'Προτιμολόγιο'],
     'pdf' => [
         'page' => 'Σελίδα', 'serial_number' => 'Αριθμός', 'due_at' => 'Λήξη', 'created_at' => 'Δημιουργήθηκε στις', 'paid_at' => 'Πληρώθηκε στις', 'description' => 'Περιγραφή', 'from' => 'Από', 'to' => 'Για', 'shipping_to' => 'Παραδόθηκε σε',

@@ -385,7 +385,7 @@ $pdfInvoice->fields = [
 Built-in document types and states have translated labels:
 
 - `InvoiceType`: `Invoice`, `Quote`, `Credit`, `Proforma`.
-- `InvoiceState`: `Draft`, `Pending`, `Paid`, `Refunded`.
+- `InvoiceState`: `Draft`, `Pending`, `PartiallyPaid`, `Paid`, `PartiallyRefunded`, `Refunded`, `Canceled`, `Accepted`, `Rejected`, `Expired`.
 
 For custom labels, use your own enum implementing `Elegantly\Invoices\Contracts\HasLabel`.
 
@@ -1026,7 +1026,9 @@ $credit->parent()->associate($invoice);
 New invoices default to type `invoice` and state `draft`. Available values are:
 
 - Types: `invoice`, `quote`, `credit`, `proforma`.
-- States: `draft`, `pending`, `paid`, `refunded`.
+- States: `draft`, `pending`, `partially_paid`, `paid`, `partially_refunded`, `refunded`, `canceled`, `accepted`, `rejected`, `expired`.
+
+The `accepted`, `rejected`, and `expired` states are intended for quotes.
 
 Set the state and `state_set_at` when your application records a payment or refund. Use query scopes to filter documents:
 
@@ -1037,10 +1039,13 @@ $paidInvoices = Invoice::invoice()->paid()->with('items')->get();
 $draftQuotes = Invoice::quote()->draft()->get();
 $pendingCredits = Invoice::credit()->pending()->get();
 $refundedInvoices = Invoice::refunded()->get();
+$canceledInvoices = Invoice::canceled()->get();
+$partiallyPaidInvoices = Invoice::invoice()->partiallyPaid()->get();
+$acceptedQuotes = Invoice::quote()->accepted()->get();
 $proformas = Invoice::where('type', 'proforma')->get();
 ```
 
-Type scopes are `invoice()`, `quote()`, and `credit()`. State scopes are `draft()`, `pending()`, `paid()`, and `refunded()`.
+Type scopes are `invoice()`, `quote()`, and `credit()`. State scopes are `draft()`, `pending()`, `partiallyPaid()`, `paid()`, `partiallyRefunded()`, `refunded()`, `canceled()`, `accepted()`, `rejected()`, and `expired()`.
 
 To display a paid date in the PDF, set `paid_at` on the converted `PdfInvoice`.
 
