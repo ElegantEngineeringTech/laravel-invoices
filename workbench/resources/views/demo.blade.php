@@ -6,6 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://cdn.tailwindcss.com"></script>
 
+    {{-- Mirrors the Markdown rules of invoices::default.style, which Tailwind does not provide --}}
+    <style>
+        .markdown p,
+        .markdown table {
+            margin-bottom: 8px;
+        }
+
+        .markdown > *:last-child {
+            margin-bottom: 0px;
+        }
+
+        .markdown th,
+        .markdown td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 4px 8px 4px 0px;
+            text-align: left;
+        }
+    </style>
+
 </head>
 
 <body class="bg-gray-100">

@@ -34,6 +34,7 @@ Try [the interactive demo](https://elegantly.dev/laravel-invoices) to explore th
     - [PDF Discounts and Taxes](#pdf-discounts-and-taxes)
     - [Parties, Addresses, and Custom Fields](#parties-addresses-and-custom-fields)
     - [Types, States, and Dates](#types-states-and-dates)
+    - [Markdown Descriptions](#markdown-descriptions)
     - [Payment Instructions and QR Codes](#payment-instructions-and-qr-codes)
     - [Rendering, Downloading, and Storing PDFs](#rendering-downloading-and-storing-pdfs)
         - [Livewire Downloads](#livewire-downloads)
@@ -391,6 +392,23 @@ For custom labels, use your own enum implementing `Elegantly\Invoices\Contracts\
 
 Set `created_at`, `due_at`, and `paid_at` to display dates. Change their format with `invoices.date_format`.
 
+### Markdown Descriptions
+
+The invoice `description` is rendered as [GitHub Flavored Markdown](https://github.github.com/gfm/):
+
+```php
+$pdfInvoice->description = <<<'MD'
+**Thank you** for your business.
+
+- Payment is due within 30 days
+- Questions? Contact [billing@example.com](mailto:billing@example.com)
+MD;
+```
+
+Single line breaks are preserved. Because descriptions often contain user input, raw HTML is escaped and unsafe links are removed. Markdown images are allowed and, like any other image, are loaded by Dompdf within the limits of the `chroot` and `allowedRemoteHosts` options.
+
+Custom templates can output the rendered HTML with `{!! $invoice->getDescriptionHtml() !!}`.
+
 ### Payment Instructions and QR Codes
 
 Add bank details, payment links, and QR codes with `paymentInstructions`:
@@ -415,7 +433,7 @@ $pdfInvoice->paymentInstructions = [
 ];
 ```
 
-Payment fields and invoice descriptions support HTML. Generate QR codes with a package such as [`chillerlan/php-qrcode`](https://github.com/chillerlan/php-qrcode).
+Payment fields support HTML. Generate QR codes with a package such as [`chillerlan/php-qrcode`](https://github.com/chillerlan/php-qrcode).
 
 ### Rendering, Downloading, and Storing PDFs
 

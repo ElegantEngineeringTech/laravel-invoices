@@ -119,7 +119,23 @@ $invoice = new PdfInvoice(
             taxes: new InvoiceTaxCollection([$tax20])->clone(),
         ),
     ]),
-    description: 'A simple description',
+    description: <<<'MD'
+        Thank you for your business.
+        Please use the invoice number as the **payment reference**.
+
+        | Period | Plan | Usage |
+        |---|---|---|
+        | Jan 1 – Jan 30 | Casting Pro | 30 days |
+        | Feb 1 – Feb 18 | Casting Pro | 18 days |
+
+        Payment is due within **30 days** of the invoice date.
+        Late payments are subject to a 1.5% monthly fee.
+
+        Your subscription renews automatically at the end of each period.
+        You can cancel at any time from your account settings.
+
+        Questions about this invoice? Contact [support@example.com](mailto:support@example.com).
+        MD,
     paymentInstructions: [
         new PaymentInstruction(
             name: 'Bank Transfer',

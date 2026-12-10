@@ -215,6 +215,26 @@ class PdfInvoice implements Attachable
         return $this->state instanceof HasLabel ? $this->state->getLabel() : $this->state;
     }
 
+    /**
+     * Raw HTML is escaped and unsafe links are removed, so the result
+     * is safe to output unescaped even when the description is user-provided.
+     */
+    public function getDescriptionHtml(): ?string
+    {
+        if (blank($this->description)) {
+            return null;
+        }
+
+        return trim(Str::markdown($this->description, [
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+            'renderer' => [
+                // Keep single line breaks, as in a plain text description
+                'soft_break' => "<br />\n",
+            ],
+        ]));
+    }
+
     public function getFilename(): string
     {
         return str($this->serial_number)

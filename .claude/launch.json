@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "workbench",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["vendor/bin/testbench", "serve", "--port=8000"],
+      "port": 8000
+    }
+  ]
+}

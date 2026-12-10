@@ -323,6 +323,23 @@
         background-color: #f4f4f5;
     }
 
+    /* Markdown */
+    .markdown p,
+    .markdown table {
+        margin-bottom: 8px;
+    }
+
+    .markdown > *:last-child {
+        margin-bottom: 0px;
+    }
+
+    .markdown th,
+    .markdown td {
+        border-bottom: 1px solid #e5e7eb;
+        padding: 4px 8px 4px 0px;
+        text-align: left;
+    }
+
     /* Generated content */
     .dompdf-page:after {
         content: counter(page);
