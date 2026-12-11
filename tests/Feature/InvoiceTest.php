@@ -7,6 +7,7 @@ use Carbon\CarbonInterface;
 use Elegantly\Invoices\Enums\InvoiceType;
 use Elegantly\Invoices\Models\Invoice;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 
 it('can set the right serial number year and month from a date', function (
     ?string $format,
@@ -220,4 +221,15 @@ it('can create following serial numbers scoped by year', function () {
         ->create();
 
     expect($invoice->serial_number)->toBe('INV-24001');
+});
+
+it('stores null payment instructions as SQL NULL', function () {
+    $invoice = Invoice::factory()->create([
+        'payment_instructions' => null,
+    ]);
+
+    $row = DB::table('invoices')->where('id', $invoice->id)->first();
+
+    expect($row->payment_instructions)->toBeNull();
+    expect($invoice->refresh()->payment_instructions)->toBeNull();
 });

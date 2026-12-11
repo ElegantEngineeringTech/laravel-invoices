@@ -68,8 +68,8 @@ class InvoiceItem extends Model implements GOBLable
             'price_discount' => MoneyCast::of('currency'),
             'price_tax' => MoneyCast::of('currency'),
             'price' => MoneyCast::of('currency'),
-            'taxes' => AsCollection::using(InvoiceTaxCollection::class, InvoiceServiceProvider::getInvoiceTaxClass()),
-            'discounts' => AsCollection::using(InvoiceDiscountCollection::class, InvoiceServiceProvider::getInvoiceDiscountClass()),
+            'taxes' => AsCollection::nullable(InvoiceTaxCollection::class, InvoiceServiceProvider::getInvoiceTaxClass()),
+            'discounts' => AsCollection::nullable(InvoiceDiscountCollection::class, InvoiceServiceProvider::getInvoiceDiscountClass()),
             'metadata' => 'array',
         ];
     }
